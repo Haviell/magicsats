@@ -29,6 +29,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_sats: number
           checkout_url?: string | null
@@ -67,6 +68,7 @@ export type Database = {
           used_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at: string
@@ -92,6 +94,7 @@ export type Database = {
           reference: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_sats: number
           created_at?: string
@@ -117,17 +120,18 @@ export type Database = {
           event_type: string
           external_event_id: string
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           processed_at: string | null
           provider: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deposit_id?: string | null
           event_type: string
           external_event_id: string
           id?: string
-          payload: Json
+          payload: NonNullable<Json>
           processed_at?: string | null
           provider: string
         }
@@ -137,7 +141,7 @@ export type Database = {
           event_type?: string
           external_event_id?: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           processed_at?: string | null
           provider?: string
         }
@@ -161,6 +165,7 @@ export type Database = {
           transactional_opt_in: boolean
           username: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           created_at?: string
@@ -192,6 +197,7 @@ export type Database = {
           user_id: string | null
           winning_number: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           has_claimed_next_round_number?: boolean | null
@@ -232,6 +238,7 @@ export type Database = {
       raffles: {
         Row: {
           created_at: string
+          draw_block_hash: string | null
           id: number
           round_number: number
           status: string | null
@@ -239,8 +246,10 @@ export type Database = {
           total_numbers: number
           total_prize: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
+          draw_block_hash?: string | null
           id?: number
           round_number: number
           status?: string | null
@@ -250,6 +259,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          draw_block_hash?: string | null
           id?: number
           round_number?: number
           status?: string | null
@@ -269,6 +279,7 @@ export type Database = {
           raffle_id: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_sats: number
           created_at?: string
@@ -305,6 +316,7 @@ export type Database = {
           ticket_number: number
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -342,6 +354,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -360,6 +373,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance_sats?: number
           updated_at?: string
@@ -382,6 +396,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_sats: number
           created_at?: string
@@ -416,9 +431,13 @@ export type Database = {
         Args: { _deposit_id: string }
         Returns: boolean
       }
-      current_open_round: { Args: never; Returns: number }
+      current_open_round: { Args: Record<PropertyKey, never>; Returns: number }
+      finalize_round: {
+        Args: { _block_hash: string; _round_number: number }
+        Returns: Json
+      }
       get_my_winning_numbers: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           has_claimed_next_round_number: boolean
           prize_satoshis: number
@@ -427,7 +446,7 @@ export type Database = {
         }[]
       }
       get_public_winners: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           nickname_masked: string
           prize_satoshis: number
@@ -453,7 +472,10 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_current_round_winner: { Args: never; Returns: boolean }
+      is_current_round_winner: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       is_username_available: { Args: { uname: string }; Returns: boolean }
       purchase_raffle_tickets: {
         Args: {

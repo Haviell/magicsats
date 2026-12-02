@@ -10,9 +10,10 @@
 - [ ] Privacidade: esconder saldos, e-mails e IDs dos outros usuários
 
 ## Ajustes antes do lançamento
-- [ ] Compra com saldo: débito e emissão de números indivisíveis, sem duplicação
-- [ ] Encerramento e sorteio auditável; prêmio único e próxima rodada
-- [ ] Solicitações de saque: saldo reservado, histórico e cancelamento seguro; envio real desligado
-- [ ] Corrigir FAQ e regras para refletirem a operação real
+- [x] Compra com saldo: débito e emissão de números indivisíveis, sem duplicação
+- [x] Encerramento e sorteio auditável; prêmio único e próxima rodada
+- [x] Solicitações de saque: saldo reservado, histórico e cancelamento seguro; envio real desligado
+- [ ] Ligar a carteira (ENABLE_INTERNAL_WALLET=true) — só depois dos depósitos reais da Coinbase
+- [x] Corrigir FAQ e regras para refletirem a operação real
 - [ ] Resend: remetente verificado e conexão; testar entrega — depende das credenciais do usuário
 - [ ] Validar os fluxos e publicar depois da revisão; dinheiro real permanece desligado

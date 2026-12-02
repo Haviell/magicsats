@@ -12,32 +12,32 @@ const faqItems = [
   {
     emoji: '💡',
     question: 'Como funciona o sorteio?',
-    answer: 'O sorteio é realizado de forma transparente usando blockchain, garantindo total aleatoriedade e impossibilidade de manipulação.'
+    answer: 'Quando os 99 números são vendidos, o número vencedor é calculado a partir do código do bloco Bitcoin mais recente, que qualquer pessoa pode conferir.'
   },
   {
     emoji: '🎲',
     question: 'Quais são minhas chances?',
-    answer: 'Suas chances aumentam conforme o número de tickets comprados. Cada ticket representa 1% de chance de ganhar.'
+    answer: 'Suas chances aumentam conforme o número de tickets comprados. Cada número representa 1 chance em 99.'
   },
   {
     emoji: '💰',
     question: 'Como recebo o prêmio?',
-    answer: 'O prêmio é enviado automaticamente para sua carteira Bitcoin em até 24 horas após o sorteio.'
+    answer: 'O prêmio cai na sua carteira MagicSats logo após o sorteio, e você pode pedir o saque para sua carteira Bitcoin.'
   },
   {
     emoji: '⏰',
     question: 'Quando acontece o sorteio?',
-    answer: 'O sorteio acontece assim que todos os tickets são vendidos, com transmissão ao vivo nas nossas redes sociais.'
+    answer: 'O sorteio acontece assim que todos os 99 números são vendidos. Só então a próxima rodada é aberta.'
   },
   {
     emoji: '🔒',
     question: 'O sorteio é seguro?',
-    answer: 'Sim! Utilizamos smart contracts na blockchain para garantir total transparência e segurança no processo.'
+    answer: 'Sim! O resultado vem de um bloco público da rede Bitcoin e fica registrado na rodada para conferência.'
   },
   {
     emoji: '💳',
     question: 'Quais formas de pagamento?',
-    answer: 'Aceitamos PIX, transferência bancária, e pagamentos em Bitcoin (on-chain e Lightning Network).'
+    answer: 'Você deposita Bitcoin na sua carteira MagicSats e paga os números com o saldo.'
   },
   {
     emoji: '🎫',
@@ -47,7 +47,7 @@ const faqItems = [
   {
     emoji: '📱',
     question: 'Como acompanho o sorteio?',
-    answer: 'Você pode acompanhar ao vivo pelo nosso canal no YouTube e recebe notificações por e-mail.'
+    answer: 'Acompanhe pela página da rifa e receba um aviso por e-mail se ganhar.'
   },
   {
     emoji: '🔄',
@@ -57,7 +57,7 @@ const faqItems = [
   {
     emoji: '❓',
     question: 'E se não vender todos os números?',
-    answer: 'Caso não sejam vendidos todos os números em 30 dias, o valor é devolvido integralmente aos participantes.'
+    answer: 'A rodada fica aberta até todos os 99 números serem vendidos.'
   }
 ]
 

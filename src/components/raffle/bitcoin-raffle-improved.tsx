@@ -37,6 +37,8 @@ import { useSupabaseData } from '@/hooks/use-supabase-data'
 import { supabase } from '@/integrations/supabase/client'
 import { useRoundAccess, getRoundAccess } from '@/hooks/use-round-access'
 import { unsubscribeFromMarketing } from '@/lib/email.functions'
+import { purchaseTickets, requestWithdrawal } from '@/lib/wallet.functions'
+import { useServerFn } from '@tanstack/react-start'
 import type { LuckyNumber } from '@/lib/lucky-numbers'
 
 async function loadRoundFromDatabase(roundNumber: number, allowPreview = false) {
@@ -573,6 +575,7 @@ const WithdrawModal = ({
   const [unit, setUnit] = useState<'btc' | 'sats'>('sats');
   const [tooltipOpen, setTooltipOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const withdrawFn = useServerFn(requestWithdrawal);
 
   const availableSats = Math.round(availableToWithdraw * 100000000);
   const networkFeeSats = 1000; // 1.000 sats de taxa de rede
@@ -594,7 +597,7 @@ const WithdrawModal = ({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (numericSats < 2000) {
       alert('O saque mínimo é de 2.000 Satoshis (0.00002000 BTC).');
@@ -604,7 +607,13 @@ const WithdrawModal = ({
       alert('Valor solicitado excede o saldo disponível para saque.');
       return;
     }
-    alert('Saques ainda não estão habilitados. Nenhuma solicitação foi enviada.');
+    setIsSubmitting(true);
+    try {
+      const r = await withdrawFn({ data: { amountSats: numericSats, destination: withdrawAddress.trim(), idempotencyKey: crypto.randomUUID() } });
+      alert(r.ok ? 'Solicitação de saque registrada. O valor foi reservado do seu saldo.' : r.error);
+      if (r.ok) onClose();
+    } catch { alert('Dados de saque inválidos.'); }
+    finally { setIsSubmitting(false); }
   };
 
   if (!isOpen) return null;
@@ -2660,6 +2669,7 @@ export function BitcoinRaffleImproved() {
   const availableToWithdraw = userBalance
   const [currentFaqIndex, setCurrentFaqIndex] = useState(0)
   const [selectedNumbersByRound, setSelectedNumbersByRound] = useState<{[key: string]: number[]}>({})
+  const purchaseFn = useServerFn(purchaseTickets)
   const [activeRoundId, setActiveRoundId] = useState('round-1');
   const [rounds, setRounds] = useState<{[key: string]: any}>({})
   const [konamiCode, setKonamiCode] = useState<string[]>([])
@@ -2913,11 +2923,17 @@ export function BitcoinRaffleImproved() {
       return
     }
 
-    // Pagamento direto pelo site via saldo da carteira (Coinbase — integração pendente)
-    toast({
-      title: "Pagamento em breve",
-      description: "O pagamento com saldo da carteira (Coinbase) será ativado em breve. Seus números ainda não foram reservados.",
-    })
+    try {
+      const r = await purchaseFn({ data: { roundNumber: currentRound.roundNumber, numbers: selectedNumbers, idempotencyKey: crypto.randomUUID() } })
+      if (r.ok) {
+        toast({ title: "Números comprados!", description: `Números ${selectedNumbers.join(', ')} são seus. Boa sorte!` })
+        setSelectedNumbersByRound(prev => ({ ...prev, [activeRoundId]: [] }))
+      } else {
+        toast({ title: "Compra não realizada", description: r.error, variant: "destructive" })
+      }
+    } catch {
+      toast({ title: "Erro", description: "Não foi possível concluir a compra.", variant: "destructive" })
+    }
   }
 
   const handleLoginSuccess = () => {
