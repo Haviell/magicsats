@@ -39,7 +39,7 @@ export default function LegalPage({ slug }: { slug: keyof typeof legalPages }) {
         </div>
         <div className="mt-8 text-center">
           <Link href="/rifa" className="text-sm font-semibold underline">
-            Voltar para a rifa
+            Voltar para a loteria
           </Link>
         </div>
       </article>

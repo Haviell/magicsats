@@ -17,3 +17,6 @@
 - [x] Corrigir FAQ e regras para refletirem a operação real
 - [ ] Resend: remetente verificado e conexão; testar entrega — depende das credenciais do usuário
 - [ ] Validar os fluxos e publicar depois da revisão; dinheiro real permanece desligado
+
+## Antes de finalizar (obrigatório)
+- [ ] Verificar o e-mail contato@magicsats.com (existe e recebe mensagens) — NÃO finalizar o projeto sem isso.

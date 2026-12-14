@@ -21,7 +21,7 @@ export default function NavigationBar() {
     switch (pathname) {
       case '/rifa':
         const currentRound = getCurrentRound()
-        return `/rifa_${currentRound}`
+        return `/loteria_${currentRound}`
       case '/sobre':
         return '/sobre'
       case '/faq':
@@ -60,7 +60,7 @@ export default function NavigationBar() {
       const access = await getAccess(targetRound)
       if (!access.canView) {
         toast({
-          title: "Próxima rifa indisponível",
+          title: "Próxima loteria indisponível",
           description: "A rodada atual ainda não terminou. O acesso antecipado é exclusivo do vencedor.",
           variant: "destructive",
         })
@@ -143,7 +143,7 @@ export default function NavigationBar() {
         group
         flex items-center
       ">
-        {/* Botões de Navegação - apenas na página da rifa */}
+        {/* Botões de Navegação - apenas na página da loteria */}
         {isRifaPage && (
           <>
             <Button

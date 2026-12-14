@@ -64,7 +64,7 @@ export function createNewRound(
   }
 }
 
-// Função para gerar números da rifa
+// Função para gerar números da loteria
 export function generateRaffleNumbers(total: number): RaffleNumber[] {
   return Array.from({ length: total }, (_, i) => ({
     number: i + 1,
@@ -175,7 +175,7 @@ export function confirmPurchase(
   }
 }
 
-// Função para calcular estatísticas da rifa
+// Função para calcular estatísticas da loteria
 export function calculateRaffleStats(round: RaffleRound): RaffleStats {
   const totalSold = round.numbers.filter(n => n.status === 'sold').length
   const totalReserved = round.numbers.filter(n => n.status === 'reserved').length

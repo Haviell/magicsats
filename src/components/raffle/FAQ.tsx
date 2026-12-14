@@ -47,7 +47,7 @@ const faqItems = [
   {
     emoji: '📱',
     question: 'Como acompanho o sorteio?',
-    answer: 'Acompanhe pela página da rifa e receba um aviso por e-mail se ganhar.'
+    answer: 'Acompanhe pela página da loteria e receba um aviso por e-mail se ganhar.'
   },
   {
     emoji: '🔄',

@@ -5,9 +5,9 @@ import { BitcoinRaffleImproved } from "@/components/raffle/bitcoin-raffle-improv
 export const Route = createFileRoute("/rifa")({
   head: () => ({
     meta: [
-      { title: "Rifa de Bitcoin — MagicSats" },
-      { name: "description", content: "Escolha seus números e concorra a prêmios em Bitcoin na rifa mais transparente do Brasil." },
-      { property: "og:title", content: "Rifa de Bitcoin — MagicSats" },
+      { title: "Loteria de Bitcoin — MagicSats" },
+      { name: "description", content: "Escolha seus números e concorra a prêmios em Bitcoin na loteria mais transparente do Brasil." },
+      { property: "og:title", content: "Loteria de Bitcoin — MagicSats" },
       { property: "og:description", content: "Escolha seus números e concorra a prêmios em Bitcoin." },
     ],
   }),

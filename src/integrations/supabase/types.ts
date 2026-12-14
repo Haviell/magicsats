@@ -159,6 +159,7 @@ export type Database = {
         Row: {
           balance: number
           created_at: string
+          display_currency: string
           id: string
           in_game_balance: number
           marketing_opt_in: boolean
@@ -169,6 +170,7 @@ export type Database = {
         Insert: {
           balance?: number
           created_at?: string
+          display_currency?: string
           id: string
           in_game_balance?: number
           marketing_opt_in?: boolean
@@ -178,6 +180,7 @@ export type Database = {
         Update: {
           balance?: number
           created_at?: string
+          display_currency?: string
           id?: string
           in_game_balance?: number
           marketing_opt_in?: boolean

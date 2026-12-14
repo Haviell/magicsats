@@ -1,4 +1,5 @@
 // @ts-nocheck -- ported as-is from the original MagicSats code
+import { useDisplayCurrency, setDisplayCurrency, formatFiat } from '@/hooks/use-display-currency'
 import { AvatarPicker } from "./AvatarPicker"
 
 /**
@@ -48,7 +49,7 @@ async function loadRoundFromDatabase(roundNumber: number, allowPreview = false) 
     .eq('round_number', roundNumber)
     .maybeSingle()
 
-  if (raffleError) throw new Error('Não foi possível carregar os dados da rifa.')
+  if (raffleError) throw new Error('Não foi possível carregar os dados da loteria.')
   if (!raffle && !allowPreview) throw new Error('Esta rodada ainda não foi criada.')
 
   const [{ data: soldNumbers, error: soldError }, { data: winners, error: winnersError }] =
@@ -56,7 +57,7 @@ async function loadRoundFromDatabase(roundNumber: number, allowPreview = false) 
       supabase.rpc('get_sold_numbers', { target_round: roundNumber }),
       supabase.rpc('get_public_winners'),
     ])
-  if (soldError || winnersError) throw new Error('Não foi possível carregar os números da rifa.')
+  if (soldError || winnersError) throw new Error('Não foi possível carregar os números da loteria.')
 
   const sold = new Set(soldNumbers ?? [])
   const roundWinners = (winners ?? [])
@@ -287,7 +288,7 @@ const UserDashboard = ({
             <div className="flex justify-between items-center text-xs">
               <span className="text-gray-400 flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
-              Registrado em rifas
+              Registrado em loterias
               </span>
               <span className="font-semibold text-blue-400 font-mono">
                 {inGameBalanceSats.toLocaleString('pt-BR')} SATS ({inGameBalance.toFixed(8)} BTC)
@@ -885,7 +886,7 @@ const TipModal = ({
               <textarea
                 value={tipMessage}
                 onChange={(e) => setTipMessage(e.target.value)}
-                placeholder="Ex: Boa sorte na próxima rifa!"
+                placeholder="Ex: Boa sorte na próxima loteria!"
                 className="w-full bg-gray-50 rounded-xl p-3 text-xs border border-gray-300 outline-none focus:border-black resize-none h-16"
               />
             </div>
@@ -926,6 +927,7 @@ const SettingsModal = ({
   const [darkMode, setDarkMode] = useState(false);
   const [language, setLanguage] = useState('pt');
   const [unit, setUnit] = useState('btc');
+  const fiat = useDisplayCurrency();
 
   if (!isOpen) return null;
 
@@ -992,6 +994,18 @@ const SettingsModal = ({
                   >
                     {showBalance ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
                   </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Moeda de conversão do prêmio</span>
+                  <select
+                    aria-label="Moeda de conversão do prêmio"
+                    value={fiat}
+                    onChange={(e) => void setDisplayCurrency(e.target.value as 'BRL' | 'USD')}
+                    className="h-8 px-2 text-sm border rounded-md bg-background"
+                  >
+                    <option value="BRL">Real (R$)</option>
+                    <option value="USD">Dólar (US$)</option>
+                  </select>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-sm">Unidade</span>
@@ -1119,7 +1133,7 @@ const SettingsModal = ({
 // Mova o array magicSatsInfo para fora do componente
 const magicSatsInfo = [
   // Sobre o MagicSats
-  "✨ MagicSats: A primeira rifa de Bitcoin verdadeiramente transparente, utilizando a blockchain como fonte de aleatoriedade garantida",
+  "✨ MagicSats: A primeira loteria de Bitcoin verdadeiramente transparente, utilizando a blockchain como fonte de aleatoriedade garantida",
   "🎯 No MagicSats você concorre a prêmios em Bitcoin com total transparência e rastreabilidade",
   "💎 Já distribuímos mais de 44.000 satoshis em prêmios para nossa comunidade",
   "🔒 Nossos sorteios usam o hash do bloco Bitcoin mais recente como fonte de aleatoriedade",
@@ -1282,7 +1296,7 @@ const steps = [
   {
     icon: "👤",
     text: "Crie sua Conta",
-    detail: "Registre-se rapidamente para participar das rifas em Bitcoin"
+    detail: "Registre-se rapidamente para participar das loterias em Bitcoin"
   },
   {
     icon: "₿",
@@ -1390,7 +1404,7 @@ const StatsCard = ({
                       </div>
                 <div className="bg-black/5 p-3 rounded-lg text-xs text-muted-foreground flex items-center gap-2 mt-2">
                   <Info className="w-4 h-4" />
-                  Registre-se para acompanhar e gerenciar seus Números da Sorte, aumentando suas chances nas próximas rifas!
+                  Registre-se para acompanhar e gerenciar seus Números da Sorte, aumentando suas chances nas próximas loterias!
                   </div>
                 </>
               ) : (
@@ -1881,7 +1895,7 @@ const AuthModal = ({
               <div>
                 <div className="flex justify-between items-center mb-1">
                   <label className="text-xs font-bold text-gray-800">Nickname Público</label>
-                  <span className="text-[10px] text-gray-500 font-medium">Visível nas rifas</span>
+                  <span className="text-[10px] text-gray-500 font-medium">Visível nas loterias</span>
                 </div>
                 <div className="relative">
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-gray-400">@</span>
@@ -2068,7 +2082,7 @@ const rulesSteps = [
         <div className="font-semibold">Proteção, justiça e liberdade para todos:</div>
         <ul className="list-disc pl-5 space-y-1">
           <li><b>Rollover:</b> Apenas valores efetivamente apostados ficam disponíveis para saque, protegendo a plataforma contra abusos e promovendo um ambiente saudável para todos.</li>
-          <li><b>Prêmios:</b> Ganhos obtidos em rifas podem ser sacados imediatamente, sem restrições. Seu lucro é sempre seu por direito!</li>
+          <li><b>Prêmios:</b> Ganhos obtidos em loterias podem ser sacados imediatamente, sem restrições. Seu lucro é sempre seu por direito!</li>
         </ul>
         <div>Essa política reforça a integridade, a transparência e a segurança da experiência para todos os participantes.</div>
       </div>
@@ -2081,9 +2095,9 @@ const rulesSteps = [
       <div className="space-y-2 text-sm text-black/80">
         <div className="font-semibold">Prioridade exclusiva para vencedores recorrentes:</div>
         <ul className="list-disc pl-5 space-y-1">
-          <li>Ao conquistar uma vitória com determinado número, você garante o direito de reservar esse mesmo número em rifas futuras, ampliando suas chances de repetir a sorte.</li>
-          <li>O total de reservas disponíveis corresponde ao número de vitórias obtidas com aquele número. Por exemplo: se você venceu 3 vezes com o número 7, poderá reservar o 7 em até 3 rifas futuras — sempre com prioridade sobre outros participantes.</li>
-          <li><b>Importante:</b> A rifa atual permanece aberta a todos (exceto para números já reservados). O privilégio de reserva é válido exclusivamente para rifas futuras, nunca para a rodada em andamento.</li>
+          <li>Ao conquistar uma vitória com determinado número, você garante o direito de reservar esse mesmo número em loterias futuras, ampliando suas chances de repetir a sorte.</li>
+          <li>O total de reservas disponíveis corresponde ao número de vitórias obtidas com aquele número. Por exemplo: se você venceu 3 vezes com o número 7, poderá reservar o 7 em até 3 loterias futuras — sempre com prioridade sobre outros participantes.</li>
+          <li><b>Importante:</b> A loteria atual permanece aberta a todos (exceto para números já reservados). O privilégio de reserva é válido exclusivamente para loterias futuras, nunca para a rodada em andamento.</li>
         </ul>
         <div>Essa regra reconhece e recompensa a sorte consistente, promovendo engajamento e oferecendo benefícios tangíveis aos participantes mais afortunados, sem comprometer a igualdade de oportunidades para novos jogadores.</div>
       </div>
@@ -2233,7 +2247,7 @@ const RoundMonitorModal = ({ isOpen, onClose, currentRound }: {
         {/* Progresso */}
         <div className="px-6 pb-4">
           <div className="flex justify-between text-xs text-black/60 mb-1">
-            <span>Progresso da Rifa</span>
+            <span>Progresso da Loteria</span>
             <span className="font-bold text-black">{progress.toFixed(1)}%</span>
                       </div>
                 <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
@@ -2328,7 +2342,7 @@ const BitcoinDashboard = ({ btcPrice }: { btcPrice: number }) => {
   );
 };
 
-// Modal Completo de Rifas
+// Modal Completo de Loterias
 const MyRafflesModal = ({
   isOpen,
   onClose
@@ -2376,8 +2390,8 @@ const MyRafflesModal = ({
                   <Trophy className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold">Minhas Rifas</h3>
-                  <p className="text-sm text-muted-foreground">{filteredRaffles.length} rifas encontradas</p>
+                  <h3 className="text-xl font-bold">Minhas Loterias</h3>
+                  <p className="text-sm text-muted-foreground">{filteredRaffles.length} loterias encontradas</p>
                 </div>
               </div>
               <Button
@@ -2417,7 +2431,7 @@ const MyRafflesModal = ({
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <input
                   type="text"
-                  placeholder="Buscar por número da rifa..."
+                  placeholder="Buscar por número da loteria..."
                   value={searchTerm}
                   onChange={(e) => {
                     setSearchTerm(e.target.value);
@@ -2429,14 +2443,14 @@ const MyRafflesModal = ({
             </div>
           </div>
 
-          {/* Lista de Rifas */}
+          {/* Lista de Loterias */}
           <div className="flex-1 overflow-y-auto p-6">
             <div className="space-y-3">
               {currentRaffles.map(raffle => (
                 <div key={raffle.id} className="bg-white/50 p-3 rounded-lg border border-secondary/30 hover:bg-white/70 transition-colors">
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-3">
-                      <span className="font-medium text-sm">Rifa #{raffle.id}</span>
+                      <span className="font-medium text-sm">Loteria #{raffle.id}</span>
                       <div className="flex gap-1">
                         {raffle.numbers.map(num => (
                           <span key={num} className="bg-primary/20 text-primary text-xs px-1.5 py-0.5 rounded">
@@ -2677,6 +2691,8 @@ export function BitcoinRaffleImproved() {
   const [isLoading, setIsLoading] = useState(true)
   const { toast } = useToast()
   const [btcPrice, setBtcPrice] = useState<number>(0)
+  const displayCurrency = useDisplayCurrency()
+  const [fiatPrice, setFiatPrice] = useState<number>(0)
   const [visitors, setVisitors] = useState({ today: 0, total: 0 })
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isBtcLoading, setIsBtcLoading] = useState(true)
@@ -2721,7 +2737,7 @@ export function BitcoinRaffleImproved() {
           access = await getRoundAccess(targetRound)
           if (active) {
             toast({
-              title: "Rifa ainda não disponível",
+              title: "Loteria ainda não disponível",
               description: "A rodada atual precisa terminar. Somente seu vencedor pode acessar a próxima antecipadamente.",
               variant: "destructive",
             })
@@ -2750,7 +2766,7 @@ export function BitcoinRaffleImproved() {
         }))
       } catch (error) {
         if (!active) return
-        const message = error instanceof Error ? error.message : "Não foi possível carregar a rifa."
+        const message = error instanceof Error ? error.message : "Não foi possível carregar a loteria."
         setRoundDataError(message)
       } finally {
         if (active) setIsLoading(false)
@@ -2845,6 +2861,21 @@ export function BitcoinRaffleImproved() {
   }, [])
 
   useEffect(() => {
+    let cancelled = false
+    const run = async () => {
+      try {
+        const { services } = await import('@/services')
+        const p = (await services.marketPrice.getBitcoinPrice(displayCurrency)).price
+        if (!cancelled) setFiatPrice(p)
+      } catch { if (!cancelled) setFiatPrice(0) }
+    }
+    void run()
+    const i = setInterval(run, 60000)
+    return () => { cancelled = true; clearInterval(i) }
+  }, [displayCurrency])
+  const fiatSuffix = (btc: number) => (fiatPrice > 0 ? ` (${formatFiat(btc, fiatPrice, displayCurrency)})` : '')
+
+  useEffect(() => {
     try {
       const stored = JSON.parse(localStorage.getItem(VISITOR_STORAGE_KEY) || '{}') as { date?: string; today?: number; total?: number }
       const today = new Date().toISOString().slice(0, 10)
@@ -2916,7 +2947,7 @@ export function BitcoinRaffleImproved() {
       currentRound.status !== 'active'
     ) {
       toast({
-        title: "Rifa indisponível",
+        title: "Loteria indisponível",
         description: "Os números só podem ser solicitados na rodada ativa.",
         variant: "destructive",
       })
@@ -3130,7 +3161,7 @@ export function BitcoinRaffleImproved() {
     return (
       <div className="mx-auto my-12 max-w-lg rounded-2xl border-4 border-black bg-white p-6 text-center shadow-[6px_8px_0px_0px_rgba(0,0,0,1)]">
         <Shield className="mx-auto mb-3 h-8 w-8 text-orange-500" />
-        <h2 className="text-xl font-black">Rifa temporariamente indisponível</h2>
+        <h2 className="text-xl font-black">Loteria temporariamente indisponível</h2>
         <p className="mt-2 text-sm text-gray-600">{roundDataError ?? roundAccess.error}</p>
         <Button
           className="mt-4"
@@ -3195,8 +3226,12 @@ export function BitcoinRaffleImproved() {
               MagicSats ✨
             </CardTitle>
             <CardTitle className="text-center space-y-1">
-              <div className="text-xl font-bold text-muted-foreground">
-                RIFA DE BITCOINS
+              <div className="flex items-center justify-center gap-2">
+                <span className="h-px w-6 sm:w-10 bg-gradient-to-r from-transparent to-[#f7931a]" />
+                <span className="text-xl sm:text-2xl font-black uppercase tracking-[0.18em] bg-gradient-to-r from-[#f7931a] via-[#c2700f] to-[#f7931a] bg-clip-text text-transparent">
+                  Loteria de Bitcoins
+                </span>
+                <span className="h-px w-6 sm:w-10 bg-gradient-to-l from-transparent to-[#f7931a]" />
               </div>
               <div className="text-xl font-bold text-muted-foreground flex items-center justify-center gap-2">
                 ROUND #{currentRound.roundNumber}
@@ -3258,13 +3293,13 @@ export function BitcoinRaffleImproved() {
                 // Múltiplos prêmios: 1º lugar + 2º lugar (diferente dos rounds futuros)
                 // SEM informação de "valor por número" (diferente dos rounds futuros)
                 <>
-                  <p className="text-lg">🏆 0.00044000 BTC</p>
+                  <p className="text-lg">🏆 0.00044000 BTC<span className="text-base font-semibold text-muted-foreground">{fiatSuffix(0.00044)}</span></p>
                   <p className="text-sm text-muted-foreground">(Quarenta e quatro mil Satoshis)</p>
                 </>
               ) : (
                 // Round #1+ - Nova configuração (template global)
                 <>
-                  <p className="text-lg">🏆 {Number(currentRound.prizePool).toFixed(8)} BTC</p>
+                  <p className="text-lg">🏆 {Number(currentRound.prizePool).toFixed(8)} BTC<span className="text-base font-semibold text-muted-foreground">{fiatSuffix(Number(currentRound.prizePool))}</span></p>
                   <p className="text-sm text-muted-foreground">
                     ({Math.round(Number(currentRound.prizePool) * 100000000).toLocaleString('pt-BR')} satoshis)
                   </p>

@@ -7,6 +7,7 @@ export type BitcoinQuote = {
   currency: 'BRL'
   btc_brl: number
   sat_brl: number
+  btc_usd: number | null
   change_24h_percent: number | null
   source: 'coingecko'
   updated_at: string
@@ -21,7 +22,7 @@ export function resetQuoteCache() { cache = null }
 export function satToBrl(btcBrl: number) { return btcBrl / SATS_PER_BTC }
 export function balanceToBrl(sats: number, btcBrl: number) { return (Math.trunc(sats) * btcBrl) / SATS_PER_BTC }
 
-const URL_ = 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=brl&include_last_updated_at=true&include_24hr_change=true'
+const URL_ = 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=brl,usd&include_last_updated_at=true&include_24hr_change=true'
 
 async function fetchOnce(d: Deps): Promise<Response> {
   const headers: Record<string, string> = { accept: 'application/json' }
@@ -39,11 +40,12 @@ export async function getBitcoinQuote(d: Deps): Promise<BitcoinQuote | null> {
       const res = await fetchOnce(d)
       if (res.status === 429 || res.status >= 500) throw new Error(`upstream ${res.status}`)
       if (!res.ok) throw new Error(`upstream ${res.status}`)
-      const data = (await res.json()) as { bitcoin?: { brl?: number; brl_24h_change?: number; last_updated_at?: number } }
+      const data = (await res.json()) as { bitcoin?: { brl?: number; usd?: number; brl_24h_change?: number; last_updated_at?: number } }
       const price = data.bitcoin?.brl
       if (typeof price !== 'number' || !Number.isFinite(price) || price <= 0) throw new Error('missing price')
       const quote: BitcoinQuote = {
         asset: 'BTC', currency: 'BRL', btc_brl: price, sat_brl: satToBrl(price),
+        btc_usd: typeof data.bitcoin?.usd === 'number' && data.bitcoin.usd > 0 ? data.bitcoin.usd : null,
         change_24h_percent: typeof data.bitcoin?.brl_24h_change === 'number' ? data.bitcoin.brl_24h_change : null,
         source: 'coingecko',
         updated_at: new Date(data.bitcoin?.last_updated_at ? data.bitcoin.last_updated_at * 1000 : d.now()).toISOString(),

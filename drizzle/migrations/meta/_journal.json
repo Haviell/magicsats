@@ -71,6 +71,13 @@
       "when": 1796212983847,
       "tag": "0009_round_finalize_draw",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797257208216,
+      "tag": "0010_profile_display_currency",
+      "breakpoints": true
     }
   ]
 }

@@ -61,7 +61,7 @@ export function useRoundAccess() {
       const message =
         caught instanceof Error
           ? caught.message
-          : "Não foi possível verificar as rifas disponíveis.";
+          : "Não foi possível verificar as loterias disponíveis.";
       setError(message);
       setOpenRound(null);
       setNextRoundAccess(null);

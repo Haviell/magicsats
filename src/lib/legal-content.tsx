@@ -7,7 +7,7 @@ export const legalPages = {
     sections: [
       {
         heading: 'MagicSats',
-        body: 'MagicSats é uma plataforma de rifas em Bitcoin criada para quem valoriza transparência, segurança e uma experiência simples, sem excessos.',
+        body: 'MagicSats é uma plataforma de loterias em Bitcoin criada para quem valoriza transparência, segurança e uma experiência simples, sem excessos.',
       },
       {
         heading: 'Missão',
@@ -67,7 +67,7 @@ export const legalPages = {
       },
       {
         heading: 'Responsabilidade',
-        body: 'Participar de rifas envolve risco de perda do valor pago. A plataforma não oferece aconselhamento financeiro e o preço do Bitcoin pode variar.',
+        body: 'Participar de loterias envolve risco de perda do valor pago. A plataforma não oferece aconselhamento financeiro e o preço do Bitcoin pode variar.',
       },
     ],
   },
@@ -135,7 +135,7 @@ export const legalPages = {
       { heading: 'E-mail', body: 'contato@magicsats.com' },
       {
         heading: 'Assuntos',
-        body: 'Dúvidas sobre rifas, privilégio do vencedor, privacidade/LGPD e suporte da conta.',
+        body: 'Dúvidas sobre loterias, privilégio do vencedor, privacidade/LGPD e suporte da conta.',
       },
     ],
   },
