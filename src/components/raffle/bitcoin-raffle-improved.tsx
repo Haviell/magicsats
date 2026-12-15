@@ -3226,7 +3226,7 @@ export function BitcoinRaffleImproved() {
               MagicSats ✨
             </CardTitle>
             <CardTitle className="text-center space-y-1">
-              <div className="text-xl font-bold text-muted-foreground whitespace-nowrap">
+              <div className="text-xl sm:text-2xl font-bold text-muted-foreground whitespace-nowrap">
                 Loteria de Bitcoins
               </div>
               <div className="text-xl font-bold text-muted-foreground flex items-center justify-center gap-2">
